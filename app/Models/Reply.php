@@ -1,0 +1,13 @@
+<?php
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Reply extends Model
+{
+    protected $fillable = ['user_id','topic_id','body','visible'];
+    protected $casts = ['visible'=>'boolean'];
+    public function topic() { return $this->belongsTo(Topic::class); }
+    public function user() { return $this->belongsTo(User::class); }
+    public function likes() { return $this->belongsToMany(User::class, 'reply_likes')->withTimestamps(); }
+}
